@@ -1,0 +1,11 @@
+@tailwind base; @tailwind components; @tailwind utilities;
+body { @apply bg-void font-body text-slate-200 antialiased; }
+h1,h2,h3 { @apply font-display text-white; }
+:focus-visible { outline: 2px solid #5ef2ff; outline-offset: 3px; }
+@layer components {
+  .glass { @apply border border-white/10 bg-white/5 backdrop-blur-xl rounded-3xl; }
+  .btn { @apply inline-flex items-center justify-center rounded-2xl px-6 py-3 font-semibold transition hover:-translate-y-0.5; }
+  .btn-primary { @apply btn bg-gradient-to-r from-violet to-azure text-white shadow-lg shadow-violet/30; }
+  .btn-ghost { @apply btn border border-neon/40 text-neon hover:bg-neon/10; }
+  .field { @apply mt-1 block w-full rounded-xl border border-white/15 bg-black/40 px-4 py-3 text-white; }
+}
