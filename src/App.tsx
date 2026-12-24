@@ -16,7 +16,7 @@ import { FOOTER_LINKS } from './config'
 
 export default function App() {
   const { pathname } = useLocation()
-  useEffect(() => window.scrollTo(0, 0), [pathname])
+  useEffect(() => { window.scrollTo(0, 0) }, [pathname])
   return (
     <div className="flex min-h-screen flex-col overflow-x-hidden">
       <Navbar />
