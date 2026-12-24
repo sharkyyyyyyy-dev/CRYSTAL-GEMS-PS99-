@@ -38,7 +38,7 @@ export default function Pets() {
 
   async function toggle(id: number, key: 'owned' | 'favorite') {
     if (!uid || !supabase) return navigate('/login')
-    const next = { owned: false, favorite: false, ...mine[id] }
+    const next = { ...(mine[id] ?? { owned: false, favorite: false }) }
     next[key] = !next[key]
     const { error } = await supabase.from('user_pets').upsert({ user_id: uid, pet_id: id, owned: next.owned, favorite: next.favorite })
     if (error) return setState('Změnu se nepodařilo uložit. Zkus to znovu.')
